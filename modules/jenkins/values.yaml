@@ -1,0 +1,37 @@
+controller:
+  image: jenkins/jenkins
+  tag: latest
+  installPlugins:
+    - github:latest
+    - docker:latest
+    - dockerpipeline:latest
+    - kubernetes:latest
+    - aws-credentials:latest
+
+  JCasC:
+    configScripts:
+      credentials: |
+        credentials:
+          system:
+            domainCredentials:
+              - credentials:
+                  - scope: GLOBAL
+                    id: "docker-hub"
+                    username: "${DOCKER_HUB_USERNAME}"
+                    password: "${DOCKER_HUB_PASSWORD}"
+                    description: "Docker Hub credentials"
+                    stapler-class: "com.cloudbees.plugins.credentials.impl.UsernamePasswordCredentialsImpl"
+
+agent:
+  enabled: true
+  image: jenkins/inbound-agent
+  tag: latest
+  replicas: 3
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClassName: gp2
+
+rbac:
+  create: true

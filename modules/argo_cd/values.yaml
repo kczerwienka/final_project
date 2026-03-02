@@ -1,0 +1,31 @@
+global:
+  domain: argocd.example.com
+
+configs:
+  url: https://argocd.example.com
+
+server:
+  service:
+    type: LoadBalancer
+  extraArgs:
+    - --insecure
+
+redis:
+  enabled: true
+
+repoServer:
+  replicas: 2
+
+controller:
+  replicas: 1
+
+dex:
+  enabled: true
+  config:
+    issuer: https://dex.example.com
+
+notifications:
+  enabled: true
+
+metrics:
+  enabled: true

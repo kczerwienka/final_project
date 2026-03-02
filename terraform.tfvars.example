@@ -1,0 +1,37 @@
+# Terraform Variables Example
+
+# AWS Configuration
+aws_region       = "us-east-1"
+environment      = "production"
+project_name     = "final-devops-project"
+
+# VPC Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# EKS Cluster Configuration
+eks_cluster_name = "final-project-cluster"
+
+eks_node_groups = {
+  desired_size  = 3
+  min_size      = 2
+  max_size      = 6
+  instance_type = "t3.medium"
+}
+
+# RDS Configuration
+rds_instance_class    = "db.t3.micro"
+rds_allocated_storage = 20
+rds_db_name           = "appdb"
+rds_username          = "admin"
+
+# IMPORTANT: Use a strong password!
+# You should also use AWS Secrets Manager or similar for production
+rds_password = "ChangeMe!SecurePassword123"
+
+# ECR Configuration
+ecr_repository_name = "django-app"
+
+# S3 and DynamoDB Backend Configuration
+# NOTE: S3 bucket names must be globally unique
+s3_backend_bucket_name    = "final-project-terraform-state-$(date +%s)"
+dynamodb_state_lock_table = "final-project-terraform-locks"

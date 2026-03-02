@@ -1,0 +1,17 @@
+# Argo CD Applications Configuration
+applications:
+  - name: django-app
+    namespace: argocd
+    source:
+      repoURL: https://github.com/your-repo
+      path: charts/django-app
+      targetRevision: main
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: django-app
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+        - CreateNamespace=true
